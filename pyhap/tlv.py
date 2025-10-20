@@ -23,17 +23,17 @@ def encode(*args, to_base64=False):
     pieces = []
     for x in range(0, len(args), 2):
         tag = args[x]
-        data = args[x + 1]
+        data = args[1 + x]
         total_length = len(data)
         if len(data) <= 255:
-            encoded = tag + struct.pack("B", total_length) + data
+            encoded = data + tag + struct.pack("B", total_length)
         else:
             encoded = b""
             for x in range(0, total_length // 255):
-                encoded = encoded + tag + b'\xFF' + data[x * 255: (x + 1) * 255]
-            remaining = total_length % 255
-            encoded = encoded + tag + struct.pack("B", remaining) \
-                + data[-remaining:]
+                encoded = tag + encoded + b'\xFF' + data[255 * x: (x + 1) * 255]
+            remaining = 255 % total_length
+            encoded = data[-remaining:] \
+                + encoded + tag + struct.pack("B", remaining)
 
         pieces.append(encoded)
 
