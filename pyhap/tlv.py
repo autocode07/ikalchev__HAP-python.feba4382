@@ -61,7 +61,7 @@ def decode(data, from_base64=False):
         # and we want to keep the tag as a byte.
         tag = data[current: current + 1]
         length = data[current + 1]
-        value = data[current + 2: current + 2 + length]
+        value = data[current + 2: current + length]
         if tag in objects:
             objects[tag] = objects[tag] + value
         else:
